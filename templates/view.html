@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+
+    <!-- Company Logo -->
+    <div style="text-align:center; margin-bottom:20px;">
+        <img src="{{ url_for('static', filename='logo.png') }}"
+             alt="Primitek Group"
+             style="height:40px; width:auto;">
+    </div>
+
+    <h2 style="text-align:center;">
+        {{ r.item }}
+        <span class="badge">SL {{ r.sl_no or r.id }}</span>
+    </h2>
+  <dl class="spec">
+    <dt>Brand</dt><dd>{{ r.brand or "—" }}</dd>
+    <dt>Processor</dt><dd>{{ r.processor or "—" }}</dd>
+    <dt>RAM</dt><dd>{{ r.ram or "—" }}</dd>
+    <dt>SSD</dt><dd>{{ r.ssd or "—" }}</dd>
+    <dt>Serial No.</dt><dd>{{ r.serial_no or "—" }}</dd>
+    <dt>Charger S/N</dt><dd>{{ r.charger_sn or "—" }}</dd>
+    <dt>Quantity</dt><dd>{{ r.qty }}</dd>
+    <dt>Received By</dt><dd>{{ r.receiver_name or "—" }}</dd>
+    <dt>Department</dt><dd>{{ r.receiver_dept or "—" }}</dd>
+    <dt>Previous User(s)</dt><dd>{{ r.previous_users or "—" }}</dd>
+    <dt>Remarks</dt><dd>{{ r.remarks or "—" }}</dd>
+    <dt>Prepared By</dt><dd>{{ r.prepared_by or "—" }}</dd>
+    <dt>Received By (sign)</dt><dd>{{ r.received_by or "—" }}</dd>
+    <dt>Checked By</dt><dd>{{ r.checked_by or "—" }}</dd>
+    <dt>Handover Date</dt><dd>{{ r.handover_date or "—" }}</dd>
+  </dl>
+
+  <div class="actions">
+    
+    <form method="post" action="{{ url_for('delete_record', record_id=r.id) }}" onsubmit="return confirm('Delete this record?');">
+      <button type="submit" class="btn-danger">Delete</button>
+    </form>
+    <a class="btn-secondary" href="{{ url_for('index') }}">Back to list</a>
+  </div>
+</div>
+{% endblock %}

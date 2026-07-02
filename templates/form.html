@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>{{ "Edit" if r else "New" }} Handover / Takeover Record</h2>
+  <form method="post">
+    <div class="grid-2">
+      <div>
+        <label>SL No.</label>
+        <input type="text" name="sl_no" value="{{ r.sl_no if r else '' }}" placeholder="01">
+      </div>
+      <div>
+        <label>Quantity</label>
+        <input type="number" name="qty" value="{{ r.qty if r else 1 }}" min="1">
+      </div>
+    </div>
+
+    <label>Item</label>
+    <input type="text" name="item" value="{{ r.item if r else '' }}" placeholder="Laptop" required>
+
+    <div class="grid-2">
+      <div>
+        <label>Brand</label>
+        <input type="text" name="brand" value="{{ r.brand if r else '' }}" placeholder="Lenovo">
+      </div>
+      <div>
+        <label>Processor</label>
+        <input type="text" name="processor" value="{{ r.processor if r else '' }}" placeholder="Intel Core i7">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <label>RAM</label>
+        <input type="text" name="ram" value="{{ r.ram if r else '' }}" placeholder="16 GB">
+      </div>
+      <div>
+        <label>SSD</label>
+        <input type="text" name="ssd" value="{{ r.ssd if r else '' }}" placeholder="512 GB">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <label>Serial No. (S/N)</label>
+        <input type="text" name="serial_no" value="{{ r.serial_no if r else '' }}" placeholder="PF4B4PZK">
+      </div>
+      <div>
+        <label>Charger S/N</label>
+        <input type="text" name="charger_sn" value="{{ r.charger_sn if r else '' }}">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <label>Received By (Name &amp; Concern)</label>
+        <input type="text" name="receiver_name" value="{{ r.receiver_name if r else '' }}" placeholder="COO Sir">
+      </div>
+      <div>
+        <label>Department</label>
+        <input type="text" name="receiver_dept" value="{{ r.receiver_dept if r else '' }}">
+      </div>
+    </div>
+
+    <label>Previous User(s)</label>
+    <input type="text" name="previous_users" value="{{ r.previous_users if r else '' }}" placeholder="e.g. IT/ Shahriar">
+
+    <label>Remarks</label>
+    <textarea name="remarks" rows="2">{{ r.remarks if r else '' }}</textarea>
+
+    <div class="grid-2">
+      <div>
+        <label>Prepared By</label>
+        <input type="text" name="prepared_by" value="{{ r.prepared_by if r else '' }}">
+      </div>
+      <div>
+        <label>Checked By</label>
+        <input type="text" name="checked_by" value="{{ r.checked_by if r else '' }}">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <label>Received By (signature name)</label>
+        <input type="text" name="received_by" value="{{ r.received_by if r else '' }}">
+      </div>
+      <div>
+        <label>Handover Date</label>
+        <input type="date" name="handover_date" value="{{ r.handover_date if r else today }}">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit">{{ "Save Changes" if r else "Create Record" }}</button>
+      <a class="btn-secondary" href="{{ url_for('index') }}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
